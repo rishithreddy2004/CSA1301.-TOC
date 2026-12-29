@@ -1,0 +1,38 @@
+#include <stdio.h>
+#include <string.h>
+
+int main()
+{
+    char str[100];
+    int i, len, left = 0, right = 0;
+    int flag = 1;
+
+    printf("Enter a string: ");
+    scanf("%s", str);
+
+    len = strlen(str);
+
+    while (left < len && str[left] == '0')
+        left++;
+
+    i = left;
+
+    while (i < len && str[i] == '1')
+        i++;
+
+    while (i < len && str[i] == '0')
+    {
+        right++;
+        i++;
+    }
+
+    if (i != len || left != right)
+        flag = 0;
+
+    if (flag)
+        printf("String belongs to the grammar");
+    else
+        printf("String does not belong to the grammar");
+
+    return 0;
+}
